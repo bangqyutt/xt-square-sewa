@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Penyewa | XT Square Yogyakarta</title>
+<style>
+:root{--navy:#12355b;--teal:#0e8c7f;--teal-d:#0a6b61;--bg:#f4f7fa;--card:#fff;--line:#e2e8ef;--txt:#1d2733;--mut:#637083;--ok:#1e8e4e;--warn:#d98a00;--bad:#c62828;--info:#1c6dd0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+header{background:var(--navy);color:#fff}.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-weight:800}.brand small{display:block;font-weight:400;font-size:.68rem;opacity:.75}
+.nav a,.nav button{color:#dbe6f3;text-decoration:none;font-size:.9rem;background:none;border:0;cursor:pointer;font-family:inherit}
+.banner{background:#fff4e5;border:1px solid #ffd59a;color:#7a4a00;padding:10px 14px;border-radius:8px;margin:16px 0;font-size:.9rem;display:none}
+.login{max-width:430px;margin:48px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 4px 16px rgba(18,53,91,.08)}
+.login h2{margin:0 0 4px;color:var(--navy)}.login p{color:var(--mut);margin:0 0 16px;font-size:.92rem}
+label{font-size:.85rem;font-weight:600;display:block;margin-bottom:4px}
+input,select,textarea{font:inherit;padding:10px 12px;border:1px solid #cfd8e3;border-radius:8px;width:100%;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fd6d0;border-color:var(--teal)}
+button.pri,button.sec{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font-weight:600}
+.pri{background:var(--teal);color:#fff}.pri:hover{background:var(--teal-d)}.sec{background:#e8eef5;color:var(--navy)}button:disabled{opacity:.55}
+#app{display:none;padding:20px 0 40px}
+.hello{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:14px}.hello h2{margin:0;color:var(--navy)}.hello span{color:var(--mut);font-size:.9rem}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}.tab{background:#e8eef5;color:var(--navy);border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}.tab.on{background:var(--navy);color:#fff}
+.view{display:none}.view.on{display:block}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}.box h3{margin:0 0 10px;color:var(--navy);font-size:1.02rem}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.kv div small{display:block;color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.4px}.kv div b{font-size:.98rem}
+.remind{border-radius:12px;padding:18px;color:#fff;margin-bottom:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.r-terjadwal{background:linear-gradient(135deg,#1c6dd0,#12355b)}.r-dekat{background:linear-gradient(135deg,#e69500,#b86e00)}.r-tenggang{background:linear-gradient(135deg,#e8590c,#b83f00)}.r-terlambat{background:linear-gradient(135deg,#d32f2f,#8e1b1b)}.r-lunas{background:linear-gradient(135deg,#1e8e4e,#0f6a37)}
+.remind h3{margin:0;font-size:.85rem;opacity:.9;font-weight:600}.remind .big{font-size:1.5rem;font-weight:800}.remind .col{min-width:170px}.remind small{opacity:.9}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:620px}
+th{background:#f0f4f8;text-align:left;padding:9px 10px;color:var(--navy);white-space:nowrap}td{padding:9px 10px;border-top:1px solid var(--line)}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.s-lunas{background:#e3f6ea;color:var(--ok)}.s-terjadwal{background:#e5effc;color:var(--info)}.s-dekat{background:#fff1d6;color:#9a5b00}.s-tenggang{background:#ffe1cf;color:#b33e00}.s-terlambat{background:#fde8e8;color:var(--bad)}
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.full{grid-column:1/-1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.chk input{width:auto;margin-top:4px}
+.note{font-size:.82rem;color:var(--mut)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:99;max-width:90%}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+
+/* ===== Tampilan lebih luwes ===== */
+:root{--navy:#2d4356;--teal:#2fa39a;--teal-d:#23867e;--bg:#f6f4ef;--card:#fffefc;--line:#ece6dc;--txt:#2b3540;--mut:#7a8794;--soft:0 6px 22px rgba(45,67,86,.07)}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--txt)}
+header{background:linear-gradient(120deg,#2d4356,#3b6272)!important}
+.hero{background:linear-gradient(130deg,#3b6272 0%,#3fa8a0 60%,#8fd1b8 100%)!important;border-radius:0 0 36px 36px}
+aside{background:linear-gradient(180deg,#2d4356,#3b6272)!important;border-radius:0 24px 24px 0}
+.nb{border-radius:14px!important}.nb.on{background:rgba(255,255,255,.2)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.card,.box,.panel,.stat,.filters,.step,.login,.remind,.dlg{border-radius:20px!important;box-shadow:var(--soft);border-color:var(--line)!important}
+.card{transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(45,67,86,.12)}
+.remind{box-shadow:0 10px 26px rgba(45,67,86,.15)}
+button,.btn{border-radius:999px!important;padding-left:16px;padding-right:16px;transition:filter .15s,transform .15s}
+button:hover:not(:disabled),.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.pri{background:linear-gradient(135deg,#34b0a6,#2a8f87)!important}
+.sec{background:#e9efee!important;color:#2d4356!important}
+.tab{border-radius:999px!important}.tab.on{background:#2d4356!important}
+input,select,textarea{border-radius:14px!important;border-color:#e1dacd!important;background:#fffefc!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(47,163,154,.22)!important;border-color:var(--teal)!important}
+th{background:#f3efe7!important;color:#2d4356!important;font-weight:600}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{border-top-color:#f0ebe2!important}
+.badge{padding:3px 12px!important;font-weight:600!important}
+.ph{height:120px}.ph .no{background:rgba(255,255,255,.75)!important;backdrop-filter:blur(4px)}
+.z-Kuliner{background:linear-gradient(135deg,#ffe9d6,#ffc9a0)!important}.z-Kerajinan{background:linear-gradient(135deg,#ece4ff,#cdbdf5)!important}.z-Thrifting{background:linear-gradient(135deg,#dcf3ea,#a5dcc6)!important}
+.sim{background:#eef7f4!important;border-radius:16px!important;border-color:#8fcfc6!important}
+.ok-box{border-radius:16px!important}.banner{border-radius:14px!important}
+.stat b{color:#2f8f88}
+footer{background:#2d4356!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">Portal Penyewa XT Square<small>PT Jogjatama Vishesha (Perseroda)</small></div>
+  <div><a href="katalog-booking.html">Katalog</a> &nbsp; <button id="logout" style="display:none">Keluar</button></div>
+</div></header>
+
+<div class="wrap">
+  <div class="banner" id="cfgBanner">⚠️ <b>APPS_SCRIPT_URL</b> belum diisi di bagian atas kode JavaScript file ini.</div>
+
+  <div class="login" id="login">
+    <h2>Masuk Penyewa</h2><p>Masukkan ID Penyewa yang Anda terima setelah pemesanan sewa disetujui admin (contoh: <b>XTS-2026-001</b>).</p>
+    <form id="fLogin" style="display:block"><label>ID Penyewa</label><input id="idp" placeholder="XTS-2026-001" autocomplete="off" required>
+    <div style="margin-top:14px"><button class="pri" id="lgBtn" style="width:100%">Masuk</button></div></form>
+  </div>
+
+  <div id="app">
+    <div class="hello"><div><h2 id="hNama"></h2><span id="hSub"></span></div><span id="hPks"></span></div>
+    <div class="tabs"><button class="tab on" data-v="v1">Informasi Kios & Jatuh Tempo</button><button class="tab" data-v="v2">Pengajuan Berhenti Sewa</button></div>
+
+    <div class="view on" id="v1">
+      <div id="remind"></div>
+      <div class="box"><h3>Detail Kios & Sewa</h3><div class="kv" id="kiosInfo"></div></div>
+      <div class="box"><h3>Jadwal Cicilan</h3><div class="tw"><table><thead><tr><th>Termin</th><th>Nominal</th><th>Jatuh Tempo</th><th>Batas Akhir (H+7)</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="note">Pembayaran paling lambat 7 hari kalender setelah tanggal jatuh tempo. Status "Lunas" diperbarui oleh admin setelah pembayaran dikonfirmasi.</p></div>
+    </div>
+
+    <div class="view" id="v2">
+      <div class="box"><h3>Formulir Pengajuan Berhenti / Pengakhiran Sewa</h3>
+        <form id="fEnd">
+          <div class="full"><label>Jenis pengajuan</label><select name="jenis" required><option value="Akhir Masa Sewa">Akhir Masa Sewa</option><option value="Pengakhiran Di Tengah Masa Sewa">Pengakhiran Di Tengah Masa Sewa</option></select></div>
+          <div><label>Rencana tanggal berhenti / keluar kios</label><input type="date" name="tgl_berhenti" id="tglEnd" required></div>
+          <div></div>
+          <div class="full"><label>Alasan berhenti sewa</label><textarea name="alasan" rows="3" required></textarea></div>
+          <div class="full"><label class="chk"><input type="checkbox" name="pernyataan" id="pern" required> Saya menyatakan bersedia melakukan serah terima kios dalam kondisi baik dan menyelesaikan seluruh kewajiban pembayaran (sewa, listrik, air, dan lainnya) yang telah dinikmati.</label></div>
+          <div class="full"><button class="pri" id="endBtn">Kirim Pengajuan</button></div>
+        </form>
+      </div>
+      <div class="box"><h3>Riwayat Pengajuan</h3><div class="tw"><table><thead><tr><th>ID</th><th>Tgl Masuk</th><th>Jenis</th><th>Rencana Keluar</th><th>Status</th><th>Catatan Admin</th></tr></thead><tbody id="endTb"></tbody></table></div></div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ======== KONFIGURASI: tempel URL Web App Google Apps Script di sini ======== */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQEhvU5W3loazOjPwCpx4kgPiHjwyGcbdWpD-bXUIkFCc_EtXHhQO_ZFbzIDHP7662gQ/exec';
+/* ============================================================================ */
+
+const $ = s => document.querySelector(s);
+const configured = () => /^https:\/\/script\.google\.com\//.test(APPS_SCRIPT_URL);
+const rp = n => 'Rp' + Math.round(Number(n || 0)).toLocaleString('id-ID');
+const pd = s => { const [y, m, d] = String(s).slice(0, 10).split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const tglId = s => s ? pd(s).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '-';
+const todayStr = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+const diffDays = (a, b) => Math.round((pd(a) - pd(b)) / 864e5);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function toast(m) { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(t._t); t._t = setTimeout(() => t.style.display = 'none', 3800); }
+
+/** Status pembayaran otomatis: bandingkan hari ini dengan jatuh tempo & tenggat H+7 */
+function payStatus(c) {
+  if (c.status_bayar === 'Lunas') return { key: 'lunas', label: 'Lunas' };
+  const d = diffDays(todayStr(), c.jatuh_tempo);
+  if (d > 7) return { key: 'terlambat', label: 'Terlambat / Lewat Tenggat (> H+7)' };
+  if (d >= 1) return { key: 'tenggang', label: 'Masa Tenggang (H+1 s.d. H+7)' };
+  if (d >= -7) return { key: 'dekat', label: 'Mendekati Jatuh Tempo' };
+  return { key: 'terjadwal', label: 'Terjadwal' };
+}
+
+async function apiGet(action, params = {}) {
+  if (!configured()) throw new Error('APPS_SCRIPT_URL belum diisi.');
+  const u = new URL(APPS_SCRIPT_URL); u.searchParams.set('action', action);
+  Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+  const j = await (await fetch(u)).json(); if (!j.ok) throw new Error(j.error); return j.data;
+}
+async function apiPost(action, body = {}) {
+  if (!configured()) throw new Error('APPS_SCRIPT_URL belum diisi.');
+  const j = await (await fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action, ...body }) })).json();
+  if (!j.ok) throw new Error(j.error); return j.data;
+}
+
+let ID = '', DATA = null;
+async function load(id) {
+  DATA = await apiGet('getPenyewa', { id }); ID = DATA.penyewa.id_penyewa; sessionStorage.setItem('xts_id', ID); render();
+}
+function render() {
+  const p = DATA.penyewa, k = DATA.kios || {};
+  $('#login').style.display = 'none'; $('#app').style.display = 'block'; $('#logout').style.display = 'inline';
+  $('#hNama').textContent = p.nama_usaha + ' — ' + p.nama;
+  $('#hSub').textContent = 'ID Penyewa: ' + p.id_penyewa + ' · Kios ' + p.no_kios;
+  $('#hPks').innerHTML = `<span class="badge ${p.status_pks === 'Aktif' ? 's-lunas' : 's-dekat'}">PKS: ${esc(p.status_pks)}</span>` + (p.status_sewa !== 'Aktif' ? ` <span class="badge s-terlambat">Sewa ${esc(p.status_sewa)}</span>` : '');
+  const kv = (a, b) => `<div><small>${a}</small><b>${b}</b></div>`;
+  $('#kiosInfo').innerHTML = kv('Nomor kios', esc(p.no_kios)) + kv('Zona', esc(k.zona || '-')) + kv('Luas', esc(k.luas_m2 || '-') + ' m²') +
+    kv('Nilai sewa tahunan', rp(k.harga_tahun)) + kv('Total nilai sewa', rp(p.total_sewa)) + kv('Periode sewa', tglId(p.tgl_mulai) + ' s.d. ' + tglId(p.tgl_berakhir)) +
+    kv('Skema cicilan', esc(p.cicilan_per_tahun) + 'x per tahun') + kv('No. PKS', esc(p.no_pks)) + kv('Status PKS', esc(p.status_pks));
+  const cs = DATA.cicilan.map(c => ({ ...c, termin: +c.termin, st: payStatus(c) })).sort((a, b) => a.termin - b.termin);
+  const next = cs.find(c => c.st.key !== 'lunas');
+  if (next) {
+    const d = diffDays(next.jatuh_tempo, todayStr()), dl = diffDays(next.tenggat, todayStr());
+    const info = d > 0 ? `${d} hari lagi menuju jatuh tempo` : d === 0 ? 'Jatuh tempo HARI INI' : dl >= 0 ? `Lewat jatuh tempo ${-d} hari — sisa ${dl} hari sebelum batas akhir` : `Lewat batas akhir ${-dl} hari`;
+    $('#remind').innerHTML = `<div class="remind r-${next.st.key}"><div class="col"><h3>PEMBAYARAN BERIKUTNYA · Termin ${next.termin}/${next.total_termin}</h3><div class="big">${rp(next.nominal)}</div><small>${next.st.label}</small></div>
+      <div class="col"><h3>Jatuh tempo</h3><div class="big" style="font-size:1.15rem">${tglId(next.jatuh_tempo)}</div><small>${info}</small></div>
+      <div class="col"><h3>Batas maksimal bayar (H+7)</h3><div class="big" style="font-size:1.15rem">${tglId(next.tenggat)}</div></div></div>`;
+  } else $('#remind').innerHTML = `<div class="remind r-lunas"><div><h3>STATUS PEMBAYARAN</h3><div class="big">Seluruh termin sudah lunas 🎉</div></div></div>`;
+  $('#tb').innerHTML = cs.map(c => `<tr><td>${c.termin} / ${c.total_termin}</td><td>${rp(c.nominal)}</td><td>${tglId(c.jatuh_tempo)}</td><td>${tglId(c.tenggat)}</td><td><span class="badge s-${c.st.key}">${c.st.label}</span>${c.tgl_bayar ? `<div class="note">dibayar ${tglId(c.tgl_bayar)}</div>` : ''}</td></tr>`).join('');
+  $('#endTb').innerHTML = DATA.pengakhiran.slice().reverse().map(x => `<tr><td>${esc(x.id_pengakhiran)}</td><td>${tglId(x.tgl_masuk)}</td><td>${esc(x.jenis)}</td><td>${tglId(x.tgl_berhenti)}</td><td><span class="badge ${x.status === 'Selesai' ? 's-lunas' : 's-dekat'}">${esc(x.status)}</span></td><td>${esc(x.catatan_admin || '-')}</td></tr>`).join('') || '<tr><td colspan="6" class="note">Belum ada pengajuan.</td></tr>';
+  const open = DATA.pengakhiran.some(x => x.status !== 'Selesai');
+  $('#endBtn').disabled = open || p.status_sewa !== 'Aktif';
+  $('#endBtn').textContent = p.status_sewa !== 'Aktif' ? 'Sewa sudah tidak aktif' : open ? 'Pengajuan sedang diproses' : 'Kirim Pengajuan';
+}
+
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('#lgBtn'); b.disabled = true; b.textContent = 'Memuat…';
+  try { await load($('#idp').value.trim().toUpperCase()); } catch (err) { toast(err.message); }
+  b.disabled = false; b.textContent = 'Masuk';
+});
+$('#logout').onclick = () => { sessionStorage.removeItem('xts_id'); location.reload(); };
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === b.dataset.v));
+});
+$('#tglEnd').min = todayStr();
+$('#fEnd').addEventListener('submit', async e => {
+  e.preventDefault(); const b = $('#endBtn'); b.disabled = true; b.textContent = 'Mengirim…';
+  try {
+    const f = Object.fromEntries(new FormData(e.target).entries());
+    await apiPost('submitPengakhiran', { id_penyewa: ID, jenis: f.jenis, tgl_berhenti: f.tgl_berhenti, alasan: f.alasan, pernyataan: $('#pern').checked });
+    toast('Pengajuan terkirim ke admin'); e.target.reset(); await load(ID);
+  } catch (err) { toast('Gagal: ' + err.message); b.disabled = false; b.textContent = 'Kirim Pengajuan'; }
+});
+
+if (!configured()) $('#cfgBanner').style.display = 'block';
+else { const s = sessionStorage.getItem('xts_id'); if (s) load(s).catch(() => sessionStorage.removeItem('xts_id')); }
+</script>
+</body>
+</html>
